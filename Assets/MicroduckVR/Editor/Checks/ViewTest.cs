@@ -10,7 +10,7 @@ namespace MicroduckVR.EditorTools
     /// </summary>
     public static class ViewTest
     {
-        static float t0; static int phase; static float yaw0, view0; static Vector3 pos0;
+        static float t0; static int f0; static int phase; static float yaw0, view0; static Vector3 pos0;
         static PlayerDuck P => PlayerDuck.Instance;
 
         [MenuItem("Microduck/Debug/View Test")]
@@ -20,7 +20,7 @@ namespace MicroduckVR.EditorTools
             Debug.Log("[Microduck] view test: tutorial card " + TutorialCoach.DebugTitle + ", turn mode " + P.turnMode + " " + P.smoothTurnDegPerSec + " deg/s");
             TutorialCoach.HideAll();
             if (!P.thirdPerson) P.SetThirdPerson(true);
-            phase = 0; t0 = Time.time; view0 = P.ViewYaw;
+            phase = 0; t0 = Time.time; f0 = Time.frameCount; view0 = P.ViewYaw;
             PlayerDuck.DebugTurn = 1f;
             EditorApplication.update += Tick;
         }
@@ -33,7 +33,7 @@ namespace MicroduckVR.EditorTools
             if (phase == 0 && T > 2f)
             {
                 PlayerDuck.DebugTurn = null;
-                Debug.Log($"[Microduck] view test: right stick held 2 s turned the view {Mathf.DeltaAngle(view0, P.ViewYaw):F0} deg ({Time.frameCount} frames)");
+                Debug.Log($"[Microduck] view test: right stick held 2 s turned the view {Mathf.DeltaAngle(view0, P.ViewYaw):F0} deg ({Time.frameCount - f0} frames, timeScale {Time.timeScale}, captureDeltaTime {Time.captureDeltaTime})");
                 phase = 4; t0 = Time.time;
             }
             else if (phase == 4 && T > 1f)          // let the eased turn come to a stop first
