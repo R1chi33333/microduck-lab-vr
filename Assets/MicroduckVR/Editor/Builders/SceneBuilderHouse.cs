@@ -43,6 +43,7 @@ namespace MicroduckVR.EditorTools
             var map = AssetDatabase.LoadAssetAtPath<DuckJointMap>(RigImporter.JointMapPath);
             var player = SceneBuilderM1.MakePlayer(new Vector3(-0.2f, 0f, 1.5f), 180f, rigPrefab, map);
             var pa = player.gameObject.AddComponent<DuckAudio>(); pa.seed = 3; pa.idleChirps = false;
+            SavePlayerPrefab(player);
 
             // the flock: two in the living room, one in each other room (web spawn points, X mirrored)
             var flock = new (string room, Vector3 pos, float yaw)[]
@@ -121,5 +122,25 @@ namespace MicroduckVR.EditorTools
         }
 
         static ToySpawner.Item T(string kind, float x, float y, float z, float yaw = 0f) => new ToySpawner.Item { kind = kind, pos = new Vector3(x, y, z), yaw = yaw };
+
+        /// <summary>Where the player prefab is saved.</summary>
+        public const string PlayerPrefabPath = AssetExport.GameRoot + "/Player/Player.prefab";
+
+        /// <summary>
+        /// Puts the player's duck and its XR Origin under one "Player" root at the world origin (both keep their world
+        /// placement; the root never moves, so the duck and the rig still move independently) and saves that as
+        /// Prefabs/Game/Player/Player.prefab, leaving the scene's player as an instance of it. References from other
+        /// scene objects (the thought bubbles' viewer, the tutorial) keep pointing at the instance.
+        /// </summary>
+        static void SavePlayerPrefab(MicroduckVR.Player.PlayerDuck player)
+        {
+            var root = new GameObject("Player").transform;
+            player.transform.SetParent(root, true);
+            if (player.xrOrigin != null) player.xrOrigin.SetParent(root, true);
+            Directory.CreateDirectory(Path.GetDirectoryName(PlayerPrefabPath));
+            AssetDatabase.Refresh();
+            var saved = PrefabUtility.SaveAsPrefabAssetAndConnect(root.gameObject, PlayerPrefabPath, InteractionMode.AutomatedAction, out bool ok);
+            Debug.Log(ok && saved != null ? "[Microduck] Player prefab saved: " + PlayerPrefabPath : "[Microduck] could not save the player prefab; the player stays a plain scene object");
+        }
     }
 }
