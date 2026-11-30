@@ -57,6 +57,31 @@ namespace MicroduckVR.Flock
         /// <summary>Build a flock duck with this name, look and seed (also used to mirror the host's flock on a joining PC).</summary>
         public static DuckBrain Make(DuckSetup src, string name, Vector3 at, Quaternion rot, string skin, int seed, int index)
         {
+            var prefab = GamePrefabs.Instance != null ? GamePrefabs.Instance.flockDuck : null;
+            if (prefab != null)
+            {
+                // the prefab is saved inactive, so the copy is too: everything DuckSetup.Awake reads (name, position,
+                // rig, skin) and the seeds DuckBrain.Start and DuckAudio.Start read are set before it switches on
+                var dg = Object.Instantiate(prefab, at, rot);
+                dg.name = name;
+                var ds = dg.GetComponent<DuckSetup>();
+                var db = dg.GetComponent<DuckBrain>();
+                var da = dg.GetComponent<DuckAudio>();
+                if (ds != null && db != null && da != null)
+                {
+                    if (ds.rigPrefab == null) ds.rigPrefab = src.rigPrefab;
+                    if (ds.jointMap == null) ds.jointMap = src.jointMap;
+                    ds.skin = skin;
+                    db.seed = seed; db.index = index;
+                    da.seed = seed;
+                    dg.SetActive(true);
+                    added.Add(dg);
+                    return db;
+                }
+                Debug.LogWarning("[Microduck] the flock duck prefab is missing DuckSetup, DuckBrain or DuckAudio; building the duck in code");
+                Object.Destroy(dg);
+            }
+
             var go = new GameObject(name);
             go.transform.SetPositionAndRotation(at, rot);
             go.SetActive(false);
