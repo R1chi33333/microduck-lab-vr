@@ -10,7 +10,7 @@ namespace MicroduckVR.EditorTools
     /// </summary>
     public static class ViewTest
     {
-        static float t0; static int f0; static int phase; static float yaw0, view0; static Vector3 pos0;
+        static float t0, nextLog; static int f0; static int phase; static float yaw0, view0; static Vector3 pos0;
         static PlayerDuck P => PlayerDuck.Instance;
 
         [MenuItem("Microduck/Debug/View Test")]
@@ -20,7 +20,7 @@ namespace MicroduckVR.EditorTools
             Debug.Log("[Microduck] view test: tutorial card " + TutorialCoach.DebugTitle + ", turn mode " + P.turnMode + " " + P.smoothTurnDegPerSec + " deg/s");
             TutorialCoach.HideAll();
             if (!P.thirdPerson) P.SetThirdPerson(true);
-            phase = 0; t0 = Time.time; f0 = Time.frameCount; view0 = P.ViewYaw;
+            phase = 0; t0 = Time.time; f0 = Time.frameCount; nextLog = 0f; view0 = P.ViewYaw;
             PlayerDuck.DebugTurn = 1f;
             EditorApplication.update += Tick;
         }
@@ -30,6 +30,7 @@ namespace MicroduckVR.EditorTools
         static void Tick()
         {
             if (!Application.isPlaying || P == null) { Done(); return; }
+            if (phase == 0 && T >= nextLog) { Debug.Log($"[Microduck] view test t={T:F2} view {P.ViewYaw:F1} duck {P.Body.Yaw * Mathf.Rad2Deg:F1} third {P.thirdPerson}"); nextLog += 0.25f; }
             if (phase == 0 && T > 2f)
             {
                 PlayerDuck.DebugTurn = null;
