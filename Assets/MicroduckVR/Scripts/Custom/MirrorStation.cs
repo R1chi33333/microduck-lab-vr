@@ -33,6 +33,8 @@ namespace MicroduckVR.Custom
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics() { Instance = null; Viewer = null; SaveCount = 0; InZone = false; }
         const float W = 0.6f, H = 1.4f;
+        // the mirror's fixed parts (the prefab and the code fallback both use these names)
+        const string FrameName = "Mirror frame", GlassName = "Mirror glass", CameraName = "Mirror camera";
 
         /// <summary>The customise board.</summary>
         public WorldPanel Board => board;
@@ -55,18 +57,49 @@ namespace MicroduckVR.Custom
         public static void Ensure(PlayerDuck player, TMP_FontAsset font)
         {
             if (Instance != null) return;
-            var go = new GameObject("Mirror station"); Instance = go.AddComponent<MirrorStation>();
-            Instance.pd = player; Instance.Build(font);
+            // the frame, glass and camera come from the prefab when there is one, else they are built here
+            var prefab = GamePrefabs.Instance != null ? GamePrefabs.Instance.mirrorStation : null;
+            bool fromPrefab = prefab != null && HasBody(prefab.transform);
+            GameObject go;
+            if (fromPrefab) { go = Instantiate(prefab); go.name = "Mirror station"; }
+            else go = new GameObject("Mirror station");
+            Instance = go.AddComponent<MirrorStation>();
+            Instance.pd = player; Instance.Build(font, fromPrefab);
         }
 
-        void Build(TMP_FontAsset font)
+        static bool HasBody(Transform root) => root.Find(FrameName) != null && root.Find(GlassName) != null && root.Find(CameraName) != null
+                                               && root.Find(CameraName).GetComponent<Camera>() != null;
+        void Build(TMP_FontAsset font, bool fromPrefab)
         {
             custom = DuckCustom.Load();
             custom.ApplyTo(pd.gameObject);
+            if (!fromPrefab) BuildBody(transform);
 
+            // run-time wiring: the reflection's render texture, the glass material that shows it, the camera that draws it
+            rt = new RenderTexture(RtW, RtH, 24) { antiAliasing = 2, name = "MirrorRT", filterMode = FilterMode.Trilinear, useMipMap = true, autoGenerateMips = true, anisoLevel = 4 };
+            glass = transform.Find(GlassName);
+            var mat = new Material(Shader.Find("Universal Render Pipeline/Unlit")) { mainTexture = rt };
+            mat.SetTexture(ShaderIds.BaseMap, rt);
+            glass.GetComponent<MeshRenderer>().sharedMaterial = mat;
+            foreach (Transform st in glass) glints.Add(st.gameObject);
+            mirrorCam = transform.Find(CameraName).GetComponent<Camera>(); mirrorCam.targetTexture = rt;
+
+            BuildBoard(font);
+            BuildPrompt(font);
+            openA = new InputAction("MirrorOpen", InputActionType.Button);
+            openA.AddBinding(InputPaths.LeftPrimary); openA.AddBinding(InputPaths.KeyX); openA.Enable();
+            Sign(font, "MAKE YOUR DUCK!", new Vector3(MirrorCentre.x - W / 2f - 0.57f, 0.82f, MirrorCentre.z + 0.03f), Quaternion.LookRotation(Vector3.back, Vector3.up), 1.5f, ComicColors.Yellow);
+        }
+
+        /// <summary>
+        /// The mirror's fixed parts under root: frame (with its collider), glass quad with its glints (no material yet:
+        /// the game gives it the reflection) and the mirror camera (no target yet). Used by the game and the prefab export.
+        /// </summary>
+        public static void BuildBody(Transform root)
+        {
             // frame: chunky rounded wood with feet, leaning on the wall
-            var frame = new GameObject("Mirror frame").transform; frame.SetParent(transform, false);
-            frame.position = MirrorCentre;
+            var frame = new GameObject(FrameName).transform; frame.SetParent(root, false);
+            frame.localPosition = MirrorCentre;
             foreach (var (pos, size) in new[] { (new Vector3(0f, H / 2f + 0.04f, 0f), new Vector2(W + 0.16f, 0.08f)), (new Vector3(0f, -H / 2f - 0.04f, 0f), new Vector2(W + 0.16f, 0.08f)),
                                                  (new Vector3(-W / 2f - 0.04f, 0f, 0f), new Vector2(0.08f, H + 0.16f)), (new Vector3(W / 2f + 0.04f, 0f, 0f), new Vector2(0.08f, H + 0.16f)) })
                 ToyKit.Box(frame, pos + new Vector3(0f, 0f, 0.0f), new Vector3(size.x, size.y, 0.05f), ComicColors.Orange, 0.4f);
@@ -76,37 +109,27 @@ namespace MicroduckVR.Custom
             var col = frame.gameObject.AddComponent<BoxCollider>(); col.size = new Vector3(W + 0.16f, H + 0.16f, 0.06f);
 
             // the glass: a quad whose UVs map straight onto the mirror camera's fitted frustum
-            rt = new RenderTexture(RtW, RtH, 24) { antiAliasing = 2, name = "MirrorRT", filterMode = FilterMode.Trilinear, useMipMap = true, autoGenerateMips = true, anisoLevel = 4 };
-            var g = new GameObject("Mirror glass"); g.transform.SetParent(transform, false); g.transform.position = MirrorCentre + new Vector3(0f, 0f, 0.0f);
+            var g = new GameObject(GlassName); g.transform.SetParent(root, false); g.transform.localPosition = MirrorCentre + new Vector3(0f, 0f, 0.0f);
             var mesh = new Mesh { name = "mirror quad" };
             float x0 = -W / 2f, x1 = W / 2f, y0 = -H / 2f, y1 = H / 2f;
             mesh.vertices = new[] { new Vector3(x0, y0, 0.012f), new Vector3(x1, y0, 0.012f), new Vector3(x1, y1, 0.012f), new Vector3(x0, y1, 0.012f) };
             mesh.uv = new[] { new Vector2(0, 0), new Vector2(1, 0), new Vector2(1, 1), new Vector2(0, 1) };
             mesh.triangles = new[] { 0, 1, 2, 0, 2, 3 };   // facing +z, into the room mesh.RecalculateNormals(); mesh.RecalculateBounds();
             g.AddComponent<MeshFilter>().sharedMesh = mesh;
-            var mat = new Material(Shader.Find("Universal Render Pipeline/Unlit")) { mainTexture = rt };
-            mat.SetTexture(ShaderIds.BaseMap, rt);
-            var mr = g.AddComponent<MeshRenderer>(); mr.sharedMaterial = mat; mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            glass = g.transform;
+            var mr = g.AddComponent<MeshRenderer>(); mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;   // material: the reflection, set by the game
             // comic glints: two white diagonal strokes in the top corner
             var gl = ComicLook.ToonMaterial(Color.white, "mirror_glint"); gl.SetFloat(ShaderIds.Unlit, 1f);
             foreach (var (dx, dy, len, wd) in new[] { (-W * 0.26f, H * 0.34f, W * 0.34f, 0.012f), (-W * 0.15f, H * 0.3f, W * 0.18f, 0.007f) })
             {
                 var st = ToyKit.Box(g.transform, new Vector3(dx, dy, 0.0135f), new Vector3(len, wd, 0.001f), "#FFFFFF", 0f, new Vector3(0f, 0f, 40f));
                 var smr = st.GetComponent<MeshRenderer>(); smr.sharedMaterial = gl; smr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                st.gameObject.layer = Layers.World; glints.Add(st.gameObject);
+                st.gameObject.layer = Layers.World;     // the glints are the glass's only children (the game hides them for the reflection)
             }
-            var cg = new GameObject("Mirror camera"); cg.transform.SetParent(transform, false);
-            mirrorCam = cg.AddComponent<Camera>(); mirrorCam.enabled = false; mirrorCam.targetTexture = rt;
-            mirrorCam.clearFlags = CameraClearFlags.SolidColor; mirrorCam.backgroundColor = ComicLook.Hex("#9AD8F2");
-            mirrorCam.cullingMask = ~0;
+            var cg = new GameObject(CameraName); cg.transform.SetParent(root, false);
+            var cam = cg.AddComponent<Camera>(); cam.enabled = false;
+            cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = ComicLook.Hex("#9AD8F2");
+            cam.cullingMask = ~0;
             var urp = cg.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>(); urp.renderPostProcessing = false;
-
-            BuildBoard(font);
-            BuildPrompt(font);
-            openA = new InputAction("MirrorOpen", InputActionType.Button);
-            openA.AddBinding(InputPaths.LeftPrimary); openA.AddBinding(InputPaths.KeyX); openA.Enable();
-            Sign(font, "MAKE YOUR DUCK!", new Vector3(MirrorCentre.x - W / 2f - 0.57f, 0.82f, MirrorCentre.z + 0.03f), Quaternion.LookRotation(Vector3.back, Vector3.up), 1.5f, ComicColors.Yellow);
         }
 
         /// <summary>A comic name plate: a tilted colour tab with ink lettering (used over the mirror and the garage).</summary>
