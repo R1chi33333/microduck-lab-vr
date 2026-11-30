@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 2233932877245967758}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.0123, z: 0}
+  m_LocalPosition: {x: 0, y: 0.006, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -40,7 +40,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2233932877245967758}
-  m_Mesh: {fileID: -6211561926610111139, guid: 0d1e79d305f484045979e1829d4fa596, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 0d1e79d305f484045979e1829d4fa596, type: 2}
 --- !u!23 &1515108309725998205
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -66,7 +66,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f55a6028e478e0e4badd5af616706890, type: 2}
+  - {fileID: 2100000, guid: 7e24ad2410384b7418f97211dc7326f4, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -122,8 +122,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5836349385379492621}
   - {fileID: 5013763664588108660}
+  - {fileID: 9890699835118017}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &3654069499501853683
@@ -185,10 +185,10 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1f5673e9d955b92489cad6e6728583b2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MicroduckVR.World.Grabbable
+  m_EditorClassIdentifier: MicroduckVR.World.Shared::MicroduckVR.World.Grabbable
   label: ring
   gripWidth: 0.012
---- !u!1 &3899741269476129386
+--- !u!1 &3532875890561351096
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -196,9 +196,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5836349385379492621}
-  - component: {fileID: 4544378424502210811}
-  - component: {fileID: 3654920517764819673}
+  - component: {fileID: 9890699835118017}
+  - component: {fileID: 690099804287174698}
+  - component: {fileID: 557556917630959807}
   m_Layer: 8
   m_Name: part
   m_TagString: Untagged
@@ -206,36 +206,36 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &5836349385379492621
+--- !u!4 &9890699835118017
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3899741269476129386}
+  m_GameObject: {fileID: 3532875890561351096}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.006, z: 0}
+  m_LocalPosition: {x: 0, y: 0.0123, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7926215419044835179}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &4544378424502210811
+--- !u!33 &690099804287174698
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3899741269476129386}
-  m_Mesh: {fileID: 4300000, guid: 0d1e79d305f484045979e1829d4fa596, type: 2}
---- !u!23 &3654920517764819673
+  m_GameObject: {fileID: 3532875890561351096}
+  m_Mesh: {fileID: 5429649065511301653, guid: 0d1e79d305f484045979e1829d4fa596, type: 2}
+--- !u!23 &557556917630959807
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3899741269476129386}
+  m_GameObject: {fileID: 3532875890561351096}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -254,7 +254,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 7e24ad2410384b7418f97211dc7326f4, type: 2}
+  - {fileID: 2100000, guid: f55a6028e478e0e4badd5af616706890, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
