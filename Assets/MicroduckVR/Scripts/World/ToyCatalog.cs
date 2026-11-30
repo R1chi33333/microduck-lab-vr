@@ -4,6 +4,7 @@ using MicroduckVR.Comic;
 using MicroduckVR.Core;
 using MicroduckVR.Duck;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace MicroduckVR.World
 {
@@ -74,21 +75,60 @@ namespace MicroduckVR.World
         }
 
         // ------------------------------------------------------------------ spawning
-        /// <summary>The toy's model only (bag previews and placement ghosts).</summary>
+        /// <summary>
+        /// The toy's model only (bag previews and placement ghosts): the live prefab from GamePrefabs with its physics
+        /// and gameplay parts taken off, or the model built in code when there is no prefab. Default layer, at the origin.
+        /// </summary>
         public static GameObject BuildVisual(string kind)
         {
             var e = Get(kind); if (e == null) return null;
-            var go = new GameObject(e.label);
-            e.build(go.transform);
+            var prefab = GamePrefabs.ToyPrefab(kind);
+            if (prefab == null) return BuildModel(e);
+            // made under an inactive holder so Grabbable and ToyTag never wake (no Grabbable.All entry, no bag count)
+            var holder = new GameObject("toy visual");
+            holder.SetActive(false);
+            var go = Object.Instantiate(prefab, holder.transform, false);
+            StripToVisual(go);
+            go.transform.SetParent(null, false);
+            go.name = e.label;
+            if (Application.isPlaying) Object.Destroy(holder); else Object.DestroyImmediate(holder);
             return go;
+        }
+
+        /// <summary>
+        /// A live toy, built in code exactly as Spawn builds it but not placed: at the origin, unrotated, resting on
+        /// y = 0, front along +z. The editor saves these as the toy prefabs.
+        /// </summary>
+        public static GameObject BuildLive(string kind)
+        {
+            var e = Get(kind); if (e == null) return null;
+            return Build(e, Vector3.zero, Quaternion.identity);
         }
 
         /// <summary>A live toy resting on a surface at pos: physics body and collider, carried with the beak if graspable.</summary>
         public static GameObject Spawn(string kind, Vector3 pos, float yawDeg)
         {
             var e = Get(kind); if (e == null) return null;
-            var go = BuildVisual(kind);
-            go.transform.SetPositionAndRotation(pos + Vector3.up * 0.001f, Quaternion.Euler(0f, yawDeg, 0f));
+            var at = pos + Vector3.up * 0.001f;
+            var rot = Quaternion.Euler(0f, yawDeg, 0f);
+            var prefab = GamePrefabs.ToyPrefab(kind);
+            if (prefab == null) return Build(e, at, rot);
+            var go = Object.Instantiate(prefab, at, rot);
+            go.name = e.label;
+            return go;
+        }
+
+        static GameObject BuildModel(Entry e)
+        {
+            var go = new GameObject(e.label);
+            e.build(go.transform);
+            return go;
+        }
+
+        static GameObject Build(Entry e, Vector3 pos, Quaternion rot)
+        {
+            var go = BuildModel(e);
+            go.transform.SetPositionAndRotation(pos, rot);
             int layer = e.graspable ? Layers.Toy : Layers.Prop;
             foreach (var t in go.GetComponentsInChildren<Transform>()) t.gameObject.layer = layer;
             var b = ToyKit.LocalBounds(go.transform);
@@ -100,8 +140,23 @@ namespace MicroduckVR.World
             rb.interpolation = RigidbodyInterpolation.Interpolate;
             rb.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
             if (e.graspable) { var g = go.AddComponent<Grabbable>(); g.label = e.label.ToLowerInvariant(); g.gripWidth = e.grip; }
-            go.AddComponent<ToyTag>().kind = kind;
+            go.AddComponent<ToyTag>().kind = e.kind;
             return go;
+        }
+
+        /// <summary>
+        /// Takes the physics and gameplay parts off a fresh, inactive copy of a toy prefab and puts it on the Default
+        /// layer, as the code-built model is. Immediate even in Play mode: the copy must be clean before it wakes, and
+        /// the order matters (Grabbable and joints need the Rigidbody, so it goes last).
+        /// </summary>
+        static void StripToVisual(GameObject go)
+        {
+            foreach (var j in go.GetComponentsInChildren<Joint>(true)) Object.DestroyImmediate(j);
+            foreach (var g in go.GetComponentsInChildren<Grabbable>(true)) Object.DestroyImmediate(g);
+            foreach (var tag in go.GetComponentsInChildren<ToyTag>(true)) Object.DestroyImmediate(tag);
+            foreach (var c in go.GetComponentsInChildren<Collider>(true)) Object.DestroyImmediate(c);
+            foreach (var rb in go.GetComponentsInChildren<Rigidbody>(true)) Object.DestroyImmediate(rb);
+            foreach (var t in go.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = 0;   // Default
         }
     }
 }
