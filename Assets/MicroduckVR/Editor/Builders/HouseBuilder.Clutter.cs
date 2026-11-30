@@ -72,6 +72,7 @@ namespace MicroduckVR.EditorTools
             placed.Clear();
             bouncy = PhysMat("prop_bouncy", 0.55f, 0.45f);
             grippy = PhysMat("prop_grip", 0.05f, 0.7f);
+            plush = null;
             LivingClutter(); KitchenClutter(); BedroomClutter(); HallwayClutter(); GardenClutter();
         }
     }

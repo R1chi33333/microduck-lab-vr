@@ -73,7 +73,7 @@ namespace MicroduckVR.EditorTools
                 PBox(r, V(sd * 0.022f, 0.208f, 0.075f), V(0.04f, 0.026f, 0.016f), bow, 0.45f, new Vector3(0f, 0f, sd * 18f));   // bow
             }
             PBall(r, V(0f, 0.208f, 0.083f), V(0.018f, 0.02f, 0.016f), Shade(bow, 0.8f));
-            return dynamic ? Dyn(r, 60f) : Stat(r, room);
+            return Soft(dynamic ? Dyn(r, 60f, false, Plush()) : Stat(r, room, true, "rug"));
         }
 
         /// <summary>Plush bunny: long ears with pink insides, round cheeks, button eyes, cotton tail.</summary>
@@ -93,7 +93,7 @@ namespace MicroduckVR.EditorTools
                 PBall(r, V(sd * 0.045f, 0.175f, 0.045f), V(0.024f, 0.014f, 0.01f), "#FFC2CC");
                 PBall(r, V(sd * 0.045f, 0.03f, 0.06f), V(0.05f, 0.04f, 0.07f), fur);
             }
-            return Dyn(r, 60f);
+            return Soft(Dyn(r, 60f, false, Plush()));
         }
 
         /// <summary>Football: white ball with 12 black pentagon patches (icosahedron directions). Bouncy and kickable.</summary>
@@ -228,7 +228,7 @@ namespace MicroduckVR.EditorTools
             PRing(r, new Vector3(0f, 0.09f, 0f), 0.042f, 0.036f, 0.004f, Shade(hex, 1.1f));
             PRing(r, new Vector3(0f, 0.05f, 0f), 0.0415f, 0.036f, 0.012f, "#FFFFFF");
             PRing(r, new Vector3(0.048f, 0.046f, 0f), 0.026f, 0.017f, 0.012f, hex, new Vector3(90f, 0f, 0f));
-            return dynamic ? Dyn(r, 300f) : Stat(r, room);
+            return dynamic ? Dyn(r, 300f) : Stat(r, room, true);
         }
 
         /// <summary>Open laptop: base with keyboard and trackpad, tilted lid with a bright screen and a sticker.</summary>
@@ -277,7 +277,7 @@ namespace MicroduckVR.EditorTools
             PBox(r, new Vector3(0f, 0.0085f, 0.1f), new Vector3(0.17f, 0.002f, 0.04f), "#FFFFFF", 0.3f);
             PBox(r, new Vector3(0.02f, 0.0085f, -0.03f), new Vector3(0.12f, 0.002f, 0.13f), Shade(hex, 1.5f), 0.3f);
             PBall(r, new Vector3(0.02f, 0.009f, -0.03f), new Vector3(0.06f, 0.002f, 0.06f), AnyColour());
-            return dynamic ? Dyn(r, 600f) : Stat(r, room);
+            return dynamic ? Dyn(r, 600f) : Stat(r, room, true);
         }
     }
 }

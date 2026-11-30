@@ -50,7 +50,7 @@ namespace MicroduckVR.EditorTools
             Hidden(R, "Armchair collider", 0.9f, 0.55f, 0.9f, 2.2f, 0.275f, -1.2f, "rug");
             B(R, "Shelf", 1.3f, 0.46f, 0.34f, M("shelf", "#7B61FF"), 0.9f, 0.23f, -2.5f + 0.19f, 0f, "table");
             Cyl(R, "Plant pot", 0.23f, 0.336f, M("pot", "#E07A4F"), 2.52f, 0.168f, -2.08f, "table");
-            Cyl(R, "Plant", 0.2f, 0.5f, M("plant_leaf", "#3E9A45"), 2.52f, 0.336f + 0.25f, -2.08f, null, false);
+            Cyl(R, "Plant", 0.2f, 0.5f, M("plant_leaf", "#3E9A45"), 2.52f, 0.336f + 0.25f, -2.08f, null, true);
             Cyl(R, "Pouf", 0.3f, 0.2f, M("pouf", "#FF5D73"), -0.15f, 0.1f, -2.06f, "rug");
             // rug + football pitch + goals
             S(R, "Rug", 1.85f, 0.006f, 3.1f, M("rug", "#8E6FD6"), -1.93f, 0.003f, 0.73f, 0f, "rug");
@@ -120,7 +120,7 @@ namespace MicroduckVR.EditorTools
                 foreach (var sx in new[] { -1f, 1f }) foreach (var sz in new[] { -1f, 1f })
                     Cyl(R, "Chair leg", 0.016f, 0.45f, leg, cx + sx * 0.16f, 0.225f, cz + sz * 0.16f);
             }
-            B(R, "Fruit bowl", 0.3f, 0.06f, 0.3f, M("bowl", "#3A86FF"), KT.x, KT.h + 0.055f, KT.z, 0f, null, false);
+            B(R, "Fruit bowl", 0.3f, 0.06f, 0.3f, M("bowl", "#3A86FF"), KT.x, KT.h + 0.055f, KT.z, 0f, null, true);
         }
 
         // ================================================================ bedroom

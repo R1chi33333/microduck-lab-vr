@@ -17,7 +17,7 @@ namespace MicroduckVR.EditorTools
             var rack = NewProp(R, "Dish rack", new Vector3(-4.6f, top, -2.08f));
             PBox(rack, new Vector3(0f, 0.01f, 0f), new Vector3(0.3f, 0.02f, 0.2f), "#97A0AE", 0.3f);
             for (int i = 0; i < 5; i++) { PCyl(rack, new Vector3(-0.1f + i * 0.045f, 0.1f, 0f), 0.09f, 0.012f, i % 2 == 0 ? "#FFFFFF" : "#9AD8F2", new Vector3(0f, 0f, 90f - 12f), -1f, 20); }
-            Stat(rack, R);
+            Stat(rack, R, true);
             // the kitchen table: places set for four, newspaper, a cup knocked over
             foreach (var (px, pz) in new[] { (-4.8f, 0.4f), (-5.4f, 0.4f), (-4.8f, 0.8f), (-5.4f, 0.8f) })
             {
@@ -41,7 +41,7 @@ namespace MicroduckVR.EditorTools
             var mop = NewProp(R, "Mop", new Vector3(-6.75f, 0f, 0.45f));
             PCyl(mop, new Vector3(0.05f, 0.55f, 0f), 0.012f, 1.1f, "#C98A55", new Vector3(0f, 0f, -8f), -1f, 8);
             for (int i = 0; i < 8; i++) PBox(mop, new Vector3(Rf(-0.03f, 0.03f), 0.04f, Rf(-0.04f, 0.04f)), new Vector3(0.02f, 0.08f, 0.02f), "#F2F2F2", 0.5f, new Vector3(Rf(-20f, 20f), 0f, Rf(-20f, 20f)));
-            Stat(mop, R);
+            Stat(mop, R, true);
             ShoppingBag(R, new Vector3(-3.55f, 0f, 1.95f), -10f, "#8FD35A");
             ShoppingBag(R, new Vector3(-3.9f, 0f, 2.15f), 20f, "#FFF6E4");
             Orange(R, new Vector3(-3.6f, 0f, 1.6f), false);

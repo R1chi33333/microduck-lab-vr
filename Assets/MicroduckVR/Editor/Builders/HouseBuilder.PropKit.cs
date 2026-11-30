@@ -34,6 +34,24 @@ namespace MicroduckVR.EditorTools
             return m;
         }
 
+        static PhysicsMaterial plush;
+        /// <summary>Plush toys: grippy, with a small soft bounce.</summary>
+        static PhysicsMaterial Plush() => plush != null ? plush : (plush = PhysMat("Plush", 0.35f, 0.85f));
+
+        /// <summary>
+        /// Makes a prop soft (plush toys, cushions, the beanbag): it squashes where a duck leans on it, stands on it or
+        /// it hits something, then springs back. It stays solid; only its look gives. It is taken out of static
+        /// batching so its parts can move. sink = how far (m) it gives under a standing duck.
+        /// </summary>
+        static Transform Soft(Transform root, float maxSquash = 0.3f, float sink = 0.012f)
+        {
+            ClearStatic(root);
+            var s = root.gameObject.AddComponent<MicroduckVR.World.Squishy>();
+            s.maxSquash = maxSquash; s.standSink = sink;
+            return root;
+        }
+        static void ClearStatic(Transform t) { t.gameObject.isStatic = false; foreach (Transform c in t) ClearStatic(c); }
+
         static float Q(float v) => Mathf.Max(0.001f, Mathf.Round(v * 1000f) / 1000f);   // 1 mm grid so meshes are shared
 
         // ------------------------------------------------------------------ roots and parts

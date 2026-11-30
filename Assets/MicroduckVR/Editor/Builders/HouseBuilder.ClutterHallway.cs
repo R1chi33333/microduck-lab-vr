@@ -34,8 +34,8 @@ namespace MicroduckVR.EditorTools
             PCyl(bowl, new Vector3(0f, 0.02f, 0f), 0.07f, 0.04f, "#FFC43D", default, 0.1f, 18);
             PRing(bowl, new Vector3(0.02f, 0.045f, 0.01f), 0.018f, 0.012f, 0.004f, "#B9C3CF", new Vector3(30f, 0f, 0f));
             PBox(bowl, new Vector3(0.05f, 0.042f, 0.02f), new Vector3(0.04f, 0.004f, 0.01f), "#B9C3CF", 0.3f, new Vector3(0f, 30f, 20f));
-            Stat(bowl, R);
-            Plant(R, new Vector3(-3.5f, 0.72f, 2.8f), 0.55f, "#FF5D73", false);
+            Stat(bowl, R, true);
+            Plant(R, new Vector3(-3.5f, 0.72f, 2.8f), 0.55f, "#FF5D73");
             Magazine(R, new Vector3(-3.15f, 0.22f, 2.8f), 5f, "#7B61FF", false);
             CartonStack(R, -6.5f, 3.55f, 3);
             CartonStack(R, 6.55f, 2.88f, 2, 20f);

@@ -6,6 +6,7 @@ namespace MicroduckVR.Duck
     /// <summary>
     /// On a duck's mover capsule: walking into a loose toy nudges it along. The duck has a small, steady push, so
     /// light toys (a football, a block) roll away at about walking pace and heavy ones (a laptop) barely shift.
+    /// Soft things (a <see cref="MicroduckVR.World.Squishy"/>) also squash where the duck presses on them.
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
     public class PropPusher : MonoBehaviour
@@ -20,6 +21,14 @@ namespace MicroduckVR.Duck
 
         void OnControllerColliderHit(ControllerColliderHit hit)
         {
+            // soft things (plush toys, cushions) squash where the duck leans on them or stands on them
+            var soft = hit.collider.GetComponentInParent<MicroduckVR.World.Squishy>();
+            if (soft != null)
+            {
+                float walk = new Vector3(cc.velocity.x, 0f, cc.velocity.z).magnitude;
+                if (hit.moveDirection.y < -0.5f) { soft.Stand(); if (cc.velocity.y < -0.4f) soft.Hit(Vector3.down, -cc.velocity.y); }   // landing on it squashes more
+                else soft.Press(new Vector3(hit.moveDirection.x, 0f, hit.moveDirection.z), walk);
+            }
             var rb = hit.collider.attachedRigidbody;
             if (rb == null) return;
             // playing on a joining PC, the host simulates the toys (here they are kinematic): ask it to push

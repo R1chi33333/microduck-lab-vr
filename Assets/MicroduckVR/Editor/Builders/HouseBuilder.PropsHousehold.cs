@@ -98,7 +98,7 @@ namespace MicroduckVR.EditorTools
             PCyl(r, new Vector3(0f, 0.1f, 0.09f), 0.016f, 0.09f, hex, new Vector3(50f, 0f, 0f), 0.01f, 10);
             PRing(r, new Vector3(0f, 0.15f, -0.08f), 0.05f, 0.037f, 0.02f, Ink, new Vector3(0f, 0f, 90f));
             PCyl(r, new Vector3(0f, 0.005f, 0f), 0.095f, 0.01f, Ink, default, -1f, 20);
-            return Stat(r, room);
+            return Stat(r, room, true);
         }
 
         static Transform Toaster(string room, Vector3 pos, float yaw)
@@ -111,7 +111,7 @@ namespace MicroduckVR.EditorTools
                 PBox(r, new Vector3(x, 0.19f, 0f), new Vector3(0.012f, 0.04f, 0.1f), "#D9A35E", 0.3f);   // toast popping up
             }
             PBox(r, new Vector3(0.131f, 0.12f, 0f), new Vector3(0.008f, 0.012f, 0.03f), "#FF5D73", 0.4f);
-            return Stat(r, room);
+            return Stat(r, room, true);
         }
 
         static Transform CerealBox(string room, Vector3 pos, float yaw, string hex, float h)
@@ -121,7 +121,7 @@ namespace MicroduckVR.EditorTools
             PBox(r, new Vector3(0f, h * 0.82f, 0.036f), new Vector3(0.15f, h * 0.15f, 0.002f), "#FFFFFF", 0.2f);
             PCyl(r, new Vector3(0f, h * 0.38f, 0.036f), 0.055f, 0.002f, "#FFFFFF", new Vector3(90f, 0f, 0f), -1f, 18);
             for (int i = 0; i < 5; i++) PBall(r, new Vector3(Rf(-0.03f, 0.03f), h * 0.4f + Rf(-0.01f, 0.02f), 0.038f), new Vector3(0.016f, 0.016f, 0.004f), "#FFC43D");
-            return Stat(r, room);
+            return Stat(r, room, true);
         }
 
         static Transform Jar(string room, Vector3 pos, string lid, float h)
@@ -131,7 +131,7 @@ namespace MicroduckVR.EditorTools
             PCyl(r, new Vector3(0f, h * 0.35f, 0f), 0.031f, h * 0.65f, lid == "#FFC43D" ? "#8B5A2B" : Shade(lid, 1.4f), default, -1f, 16);
             PCyl(r, new Vector3(0f, h + 0.008f, 0f), 0.038f, 0.016f, lid, default, -1f, 16);
             PBox(r, new Vector3(0f, h * 0.55f, 0.035f), new Vector3(0.035f, 0.025f, 0.002f), "#FFFFFF", 0.3f);
-            return Stat(r, room);
+            return Stat(r, room, true);
         }
 
         static Transform ShoppingBag(string room, Vector3 pos, float yaw, string hex)

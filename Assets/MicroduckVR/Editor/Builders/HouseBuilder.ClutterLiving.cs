@@ -54,7 +54,7 @@ namespace MicroduckVR.EditorTools
             Laptop(R, new Vector3(0.22f, 0.75f, -0.25f), -10f);
             Mug(R, new Vector3(-0.15f, 0.75f, -0.3f), 120f, "#FFC43D");
             for (int i = 0; i < 2; i++) Crayon(R, new Vector3(0.05f + i * 0.04f, 0.75f, 0.32f), 70f + i * 25f, AnyColour());
-            Plant(R, new Vector3(0.6f, 0.75f, -0.35f), 0.45f, "#7B61FF", false);
+            Plant(R, new Vector3(0.6f, 0.75f, -0.35f), 0.45f, "#7B61FF");
 
             // wall art
             Poster(R, new Vector3(1.5f, 1.25f, -2.43f), 0f, new Vector2(0.7f, 0.5f), "#FFC43D");
@@ -130,12 +130,12 @@ namespace MicroduckVR.EditorTools
             PBox(tv, new Vector3(0.1f, 0.27f, -0.034f), new Vector3(0.1f, 0.08f, 0.004f), "#FF5D73", 0.1f);
             PBox(tv, new Vector3(0.1f, 0.33f, -0.035f), new Vector3(0.12f, 0.03f, 0.004f), "#7B61FF", 0.1f, new Vector3(0f, 0f, 0f));
             PCyl(tv, new Vector3(0.41f, 0.12f, -0.026f), 0.006f, 0.004f, "#FF5D73", new Vector3(90f, 0f, 0f), -1f, 8);   // standby light
-            Stat(tv, R);
+            Stat(tv, R, true);
             var gc = NewProp(R, "Game console", new Vector3(-0.66f, 0.42f, 2.24f), -8f);
             PBox(gc, new Vector3(0f, 0.025f, 0f), new Vector3(0.22f, 0.05f, 0.16f), "#F2F2F2", 0.35f);
             PBox(gc, new Vector3(0f, 0.051f, 0f), new Vector3(0.2f, 0.003f, 0.02f), "#3A86FF", 0.3f);
             PCyl(gc, new Vector3(0.08f, 0.025f, -0.081f), 0.006f, 0.003f, "#8FD35A", new Vector3(90f, 0f, 0f), -1f, 8);
-            Stat(gc, R);
+            Stat(gc, R, true);
             BookRow(R, new Vector3(-1.78f, 0.42f, 2.24f), Vector3.right, 0f, 3, false, 0.24f);
         }
 
@@ -157,7 +157,7 @@ namespace MicroduckVR.EditorTools
                 int n = 9 + crng.Next(4);
                 BookRow(R, new Vector3(at.x - 0.03f, y, at.z - 0.5f), Vector3.forward, 90f, n, false, s == 3 ? 0.22f : 0.29f);
                 if (s % 2 == 0) BookStack(R, at.x - 0.03f, y, at.z + 0.35f, 3, false);
-                else { var vase = NewProp(R, "Vase", new Vector3(at.x - 0.03f, y, at.z + 0.38f)); PCyl(vase, new Vector3(0f, 0.08f, 0f), 0.05f, 0.16f, "#1FA6A0", default, 0.03f, 16); for (int i = 0; i < 3; i++) PBall(vase, new Vector3(Rf(-0.03f, 0.03f), 0.2f + i * 0.02f, Rf(-0.03f, 0.03f)), Vector3.one * 0.05f, i == 1 ? "#FFE45C" : "#FF5D73"); Stat(vase, R); }
+                else { var vase = NewProp(R, "Vase", new Vector3(at.x - 0.03f, y, at.z + 0.38f)); PCyl(vase, new Vector3(0f, 0.08f, 0f), 0.05f, 0.16f, "#1FA6A0", default, 0.03f, 16); for (int i = 0; i < 3; i++) PBall(vase, new Vector3(Rf(-0.03f, 0.03f), 0.2f + i * 0.02f, Rf(-0.03f, 0.03f)), Vector3.one * 0.05f, i == 1 ? "#FFE45C" : "#FF5D73"); Stat(vase, R, true); }
             }
         }
 
@@ -167,7 +167,7 @@ namespace MicroduckVR.EditorTools
             PBox(c, new Vector3(0f, 0.07f, 0f), new Vector3(0.42f, 0.14f, 0.42f), hex, 0.45f, default, 0.25f);
             PCyl(c, new Vector3(0f, 0.155f, 0f), 0.02f, 0.012f, Shade(hex, 0.7f), default, -1f, 10);
             foreach (var (x, z) in new[] { (-1f, -1f), (1f, -1f), (-1f, 1f), (1f, 1f) }) PBall(c, new Vector3(x * 0.2f, 0.07f, z * 0.2f), new Vector3(0.05f, 0.03f, 0.05f), Shade(hex, 0.8f));
-            Stat(c, R, true, "rug");
+            Soft(Stat(c, R, true, "rug"), 0.2f, 0.02f);
         }
 
         static void PetBed(string R, Vector3 pos)
@@ -177,7 +177,7 @@ namespace MicroduckVR.EditorTools
             for (int i = 0; i < 3; i++) PRing(b, new Vector3(0f, 0.03f + i * 0.045f, 0f), 0.345f, 0.335f, 0.008f, "#A8733F");
             PCyl(b, new Vector3(0f, 0.03f, 0f), 0.3f, 0.06f, "#FF8A9A", default, -1f, 24);
             PBall(b, new Vector3(0.1f, 0.07f, 0.05f), new Vector3(0.1f, 0.05f, 0.08f), "#FFFFFF");
-            Stat(b, R, true, "rug");
+            Soft(Stat(b, R, true, "rug"), 0.2f, 0.015f);
         }
 
         static void LaundryBasket(string R, Vector3 pos)

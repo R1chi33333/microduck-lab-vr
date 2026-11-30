@@ -23,7 +23,7 @@ namespace MicroduckVR.EditorTools
             PBox(wr, new Vector3(0f, 1.82f, 0f), new Vector3(0.94f, 0.04f, 0.58f), "#FFF6E4", 0.3f);
             PBox(wr, new Vector3(0.02f, 0.5f, -0.29f), new Vector3(0.05f, 0.12f, 0.02f), "#FF5D73", 0.45f, new Vector3(0f, 0f, 12f));
             Stat(wr, R, true);
-            Carton(R, new Vector3(3.55f, 1.84f, 2.15f), 5f, new Vector3(0.4f, 0.25f, 0.4f), false);
+            Carton(R, new Vector3(3.55f, 1.84f, 2.15f), 5f, new Vector3(0.4f, 0.25f, 0.4f));
 
             // desk: drawers, a lamp, a pencil pot, drawings, a stack of books; a chair pulled out
             var desk = NewProp(R, "Desk", new Vector3(6.7f, 0f, -0.1f));
@@ -38,11 +38,11 @@ namespace MicroduckVR.EditorTools
             PCyl(lamp, new Vector3(0f, 0.27f, -0.02f), 0.012f, 0.16f, "#3A86FF", new Vector3(-60f, 0f, 0f), -1f, 8);
             PCyl(lamp, new Vector3(0f, 0.27f, -0.12f), 0.065f, 0.09f, "#3A86FF", new Vector3(150f, 0f, 0f), 0.03f, 18);
             PBall(lamp, new Vector3(0f, 0.25f, -0.15f), Vector3.one * 0.04f, "#FFFDE0");
-            Stat(lamp, R);
+            Stat(lamp, R, true);
             var pot = NewProp(R, "Pencil pot", new Vector3(6.85f, 0.64f, 0.2f));
             PCyl(pot, new Vector3(0f, 0.05f, 0f), 0.04f, 0.1f, "#FF5D73", default, -1f, 16);
             for (int i = 0; i < 5; i++) { PCyl(pot, new Vector3(Rf(-0.02f, 0.02f), 0.11f, Rf(-0.02f, 0.02f)), 0.006f, 0.16f, AnyColour(), new Vector3(Rf(-12f, 12f), 0f, Rf(-12f, 12f)), -1f, 6); }
-            Stat(pot, R);
+            Stat(pot, R, true);
             for (int i = 0; i < 5; i++)
             {
                 var dr = NewProp(R, "Drawing", new Vector3(6.62f + Rf(-0.08f, 0.08f), 0.641f + i * 0.0025f, Rf(-0.15f, 0.25f)), Rf(-30f, 30f));
@@ -60,7 +60,7 @@ namespace MicroduckVR.EditorTools
             var bb = NewProp(R, "Beanbag", new Vector3(3.85f, 0f, 1.3f), 20f);
             PBox(bb, new Vector3(0f, 0.18f, 0f), new Vector3(0.64f, 0.36f, 0.64f), "#7B61FF", 0.5f, default, 0.35f);
             PBall(bb, new Vector3(0f, 0.34f, 0.05f), new Vector3(0.35f, 0.08f, 0.3f), Shade("#7B61FF", 0.85f));
-            Stat(bb, R, true, "rug");
+            Soft(Stat(bb, R, true, "rug"), 0.22f, 0.035f);
 
             // plushies: a teddy on the bed, more on the floor
             Teddy(R, new Vector3(6.35f, 0.15f, -1.95f), -100f, 1.1f, "#C98A55", "#3A86FF", false);
