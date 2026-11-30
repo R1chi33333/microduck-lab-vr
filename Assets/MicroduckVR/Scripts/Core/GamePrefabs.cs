@@ -33,11 +33,17 @@ namespace MicroduckVR.Core
         public List<Toy> toys = new List<Toy>();
 
         [Header("Gameplay objects")]
+        [Tooltip("The bedroom mirror's frame, glass and mirror camera; the game adds the reflection, the boards and the sign.")]
         public GameObject mirrorStation;
+        [Tooltip("Unused: the match ball is a house prop (built with the House scene, linked by Link Scene To Prefabs).")]
         public GameObject footballBall;
+        [Tooltip("Every race gate, unplaced, as children 'Race gate 0..9' (each gate has its own size); the game places and colours them.")]
         public GameObject raceGate;
+        [Tooltip("The 'Next gate pointer' over the gate to go for.")]
         public GameObject raceBeacon;
+        [Tooltip("Unused: the toy train is part of the House scene (its cars are scene objects the ToyTrain component points at).")]
         public GameObject toyTrain;
+        [Tooltip("Both roller skates, as children 'Skate left' and 'Skate right', in the standard colours.")]
         public GameObject skates;
 
         static GamePrefabs cached;
