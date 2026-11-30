@@ -8,8 +8,10 @@ using UnityEngine.XR;
 namespace MicroduckVR.Player
 {
     /// <summary>
-    /// The player IS this duck. The HMD drives the duck's gaze; the left stick walks (relative to where
-    /// you look) and the procedural legs step; smooth or snap turn on the right stick; right trigger opens the beak,
+    /// The player IS this duck. In the duck's-eye view the HMD drives the duck's gaze and the left stick walks towards
+    /// where you look; in the third-person view only the right stick turns the duck and the view, and looking round
+    /// with your head leaves the duck alone. The procedural legs step; smooth (default) or snap turn on the right
+    /// stick; right trigger opens the beak,
     /// letting go on a toy grabs it, squeezing again drops it.
     ///
     /// Comfort: the camera is NOT attached to the head bones. It rides a "virtual eye" above the duck's
@@ -33,10 +35,10 @@ namespace MicroduckVR.Player
         [Header("Feel")]
         [Range(0.08f, 0.3f)] public float worldScale = 0.15f;     // XR Origin scale: smaller = bigger world
         public enum TurnMode { Smooth, Snap }
-        /// <summary>Snap is the comfortable default; smooth is optional.</summary>
-        public TurnMode turnMode = TurnMode.Snap;
-        /// <summary>Smooth turn speed (degrees per second).</summary>
-        public float smoothTurnDegPerSec = 110f;
+        /// <summary>Smooth turning by default, kept slow (with an eased start and stop) so it stays comfortable; snap is optional.</summary>
+        public TurnMode turnMode = TurnMode.Smooth;
+        /// <summary>Smooth turn speed at full stick (degrees per second).</summary>
+        public float smoothTurnDegPerSec = 60f;
         /// <summary>Snap turn step (degrees).</summary>
         public float snapDegrees = 30f;
         /// <summary>Walking speed multiplier.</summary>
@@ -233,7 +235,10 @@ namespace MicroduckVR.Player
             Vector2 stick = DebugMove ?? input.Move.ReadValue<Vector2>();
             if (stick.magnitude < 0.15f) stick = Vector2.zero;
             if (MicroduckVR.Games.RaceGame.Frozen) stick = Vector2.zero;                 // 3, 2, 1...
-            float hy = HeadYaw;
+            // first person: you walk towards where you look. Third person: the duck goes by the view's heading, which only
+            // the right stick turns, so turning your head to look round never turns or steers the duck.
+            bool headSteers = !thirdPerson;
+            float hy = headSteers ? HeadYaw : originYaw * Mathf.Deg2Rad;
             Vector3 fwd = GltfSpace.Forward(hy), right = new Vector3(fwd.z, 0f, -fwd.x);
             Vector3 want = (fwd * stick.y + right * stick.x) * (Gait.MaxSpeed * speedScale);
             if (want.magnitude > Gait.MaxSpeed * speedScale) want = want.normalized * Gait.MaxSpeed * speedScale;
@@ -260,7 +265,7 @@ namespace MicroduckVR.Player
                 // ---- body facing: walk direction, or follow the head when it looks far away
                 float targetYaw = yaw;
                 if (vel.magnitude > 0.02f) targetYaw = Mathf.Atan2(vel.x, vel.z);
-                else if (Mathf.Abs(Mathf.DeltaAngle(yaw * Mathf.Rad2Deg, hy * Mathf.Rad2Deg)) > bodyFollowDeg) targetYaw = hy;
+                else if (headSteers && Mathf.Abs(Mathf.DeltaAngle(yaw * Mathf.Rad2Deg, hy * Mathf.Rad2Deg)) > bodyFollowDeg) targetYaw = hy;
                 float dy = Mathf.DeltaAngle(yaw * Mathf.Rad2Deg, targetYaw * Mathf.Rad2Deg) * Mathf.Deg2Rad;
                 yaw += Mathf.Clamp(dy, -Gait.MaxYawRate * 1.4f * dt, Gait.MaxYawRate * 1.4f * dt);
             }
@@ -308,7 +313,8 @@ namespace MicroduckVR.Player
             if (input.View.WasPressedThisFrame()) SetThirdPerson(!thirdPerson);
 
             // ---- gaze from the head
-            if (cam != null) body.LookAt.gazeDir = cam.transform.forward;     // both views: the duck looks where you look
+            // first person: the duck looks where you look; third person: it looks the way it faces, not where your head turns
+            if (cam != null) body.LookAt.gazeDir = headSteers ? cam.transform.forward : (Vector3?)null;
 
             // bed: boing boing (the body hops; the camera only follows a damped fraction of it)
             bedT = surfType == SurfaceType.Bed ? bedT + dt : 0f;
@@ -349,7 +355,7 @@ namespace MicroduckVR.Player
             Vector3 eye = new Vector3(mover.transform.position.x, eyeY, mover.transform.position.z);
             if (thirdPerson)
             {
-                // behind and above the duck, in the view's own heading (it only turns with snap turns), smoothly following
+                // behind and above the duck, in the view's own heading (only the right stick turns it), smoothly following
                 // at the mirror the camera comes in over the shoulder, so the board and the reflection are both in view
                 mirrorBlend = Mathf.MoveTowards(mirrorBlend, MicroduckVR.Custom.MirrorStation.InZone ? 1f : 0f, 2f * dt);
                 float mb = mirrorBlend * mirrorBlend * (3f - 2f * mirrorBlend);

@@ -11,7 +11,7 @@ using UnityEngine.InputSystem;
 namespace MicroduckVR.Player
 {
     /// <summary>
-    /// How to play: on the first run a comic card walks you through the controls one at a time, starting at the
+    /// How to play: every time the game starts a comic card walks you through the controls one at a time, starting at the
     /// mirror (first you make your duck), each card waiting until you have really done the thing it asks. The
     /// controller picture on the card presses and lets go like a flip-book. Hold the left menu button to skip. HELP in the toy bag shows the whole
     /// control sheet again; Y closes it. The card floats low in front of you and lazily follows your view.
@@ -90,8 +90,8 @@ namespace MicroduckVR.Player
                 // first your look, at the mirror, with only the mirror's own board in view; the lessons start after DONE!
                 new Step { title = "MAKE YOUR DUCK", silent = true, enter = ToMirror, done = () => MicroduckVR.Custom.MirrorStation.SaveCount > save0 },
                 new Step { title = "LOOKING GOOD!", body = "YOU ARE THE DUCK.\nNOW LET'S LEARN TO GET AROUND!", max = 4.5f, done = () => stepT > 4f },
-                new Step { pic = "stick_l", seq = Hold, title = "WADDLE", body = "PUSH THE LEFT STICK TO WALK\nTOWARDS WHERE YOU LOOK.\nGO FOR A LITTLE WALK!", done = () => pd.Walked - walk0 > 0.4f },
-                new Step { pic = "stick_r", seq = LeftRight, title = "TURN", body = "FLICK THE RIGHT STICK\nLEFT OR RIGHT TO TURN ROUND.", done = () => pd.SnapCount > snap0 || pd.Turned - turn0 > 40f },
+                new Step { pic = "stick_l", seq = Hold, title = "WADDLE", body = "PUSH THE LEFT STICK TO WALK.\nGO FOR A LITTLE WALK!", done = () => pd.Walked - walk0 > 0.4f },
+                new Step { pic = "stick_r", seq = LeftRight, title = "TURN", body = "PUSH THE RIGHT STICK\nLEFT OR RIGHT TO TURN ROUND.", done = () => pd.SnapCount > snap0 || pd.Turned - turn0 > 40f },
                 new Step { pic = "trigger_r", seq = Hold, title = "OPEN YOUR BEAK", body = "HOLD THE RIGHT TRIGGER:\nYOUR BEAK OPENS. KEEP IT OPEN!", enter = SpawnPracticeToy,
                            done = () => { heldT = pd.Body.JawTarget > 0.3f ? heldT + Time.deltaTime : 0f; return heldT > 0.7f; } },
                 new Step { pic = "trigger_r", seq = LetGo, title = "GRAB IT", body = "WALK UP TO THE RUBBER DUCK.\nHOLD THE TRIGGER, PUT YOUR BEAK ON IT,\nTHEN LET GO TO BITE!", done = () => pd.Held != null },
@@ -115,8 +115,7 @@ namespace MicroduckVR.Player
                 new Step { pic = "click_l", seq = Press, title = "BACK OUT", body = "CLICK THE LEFT STICK AGAIN\nTO SEE YOUR DUCK FROM BEHIND.", done = () => pd.thirdPerson },
                 new Step { title = "YOU'RE READY!", body = "FOOTBALL, RACES, DANCES, MORE DUCKS\nAND HELP ARE ALL IN THE TOY BAG (Y).", max = 7f, done = () => stepT > 6.5f },
             };
-            bool done = false; try { done = PlayerPrefs.GetInt(DoneKey, 0) == 1; } catch { }
-            if (!done) Invoke(nameof(Begin), 1.5f);
+            Invoke(nameof(Begin), 1.5f);      // every start, not just the first; hold the left menu button to skip it
         }
 
         /// <summary>The tutorial opens at the mirror, so the first thing you do is choose your duck's look.</summary>
