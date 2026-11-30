@@ -223,8 +223,8 @@ MonoBehaviour:
   cam: {fileID: 5791489095315145540}
   vignette: {fileID: 1777150435496776438}
   worldScale: 0.15
-  turnMode: 1
-  smoothTurnDegPerSec: 110
+  turnMode: 0
+  smoothTurnDegPerSec: 60
   snapDegrees: 30
   speedScale: 1
   bodyFollowDeg: 55
@@ -386,12 +386,12 @@ MonoBehaviour:
       m_Name: HeadPosition
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: 043485aa-912b-4b39-809a-f42f81a95f96
+      m_Id: 6c072bf6-d96d-4878-b9d1-97fd3df3f3aa
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 2ee40e57-ca79-4934-a892-780e4a864f4f
+        m_Id: cf80faa4-4c96-4e7f-a3c9-49c872b8d99f
         m_Path: <XRHMD>/centerEyePosition
         m_Interactions: 
         m_Processors: 
@@ -407,12 +407,12 @@ MonoBehaviour:
       m_Name: HeadRotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: bb09a3b4-ad1f-48b6-b84a-3f52269365c8
+      m_Id: 435bf3c7-1a4a-4688-8b12-88e7c3488278
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: c2b0327b-c03a-4a9e-b6e4-44634cf5276a
+        m_Id: d2cb156e-585a-4ed2-8a59-e8d5a713fe55
         m_Path: <XRHMD>/centerEyeRotation
         m_Interactions: 
         m_Processors: 
@@ -428,7 +428,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: a2b2e49f-133c-46cd-b5cf-b240d6da8a6b
+      m_Id: ebf0b8dc-eaf9-4570-a8cc-fd751ba7bb41
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -439,7 +439,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: cb4104f1-9594-4e3d-bff9-09ed7b80ab1a
+    m_Id: b5d51409-3d9d-4b3e-8656-ff8537e6b620
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -449,7 +449,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: e72aba64-7c5e-4243-8842-2759189192bf
+    m_Id: 2fb0b833-c360-4653-92e7-374966065d8c
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -575,12 +575,12 @@ MonoBehaviour:
       m_Name: LeftHandPosition
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: dd27da6e-57f0-4aa0-ab58-d890b9aabc3b
+      m_Id: 77ee66e1-def5-4133-8683-174323415962
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 4689e416-64d4-4d36-a387-cffbf563a74f
+        m_Id: 1fd6ced6-5c35-4f83-ade4-1327c33676b9
         m_Path: <XRController>{LeftHand}/pointerPosition
         m_Interactions: 
         m_Processors: 
@@ -588,7 +588,7 @@ MonoBehaviour:
         m_Action: LeftHandPosition
         m_Flags: 0
       - m_Name: 
-        m_Id: 956b9ad5-f706-4a12-bf9d-825e322a0d9c
+        m_Id: 7ae63eb8-75fa-40df-bb18-c22f75532912
         m_Path: <XRController>{LeftHand}/devicePosition
         m_Interactions: 
         m_Processors: 
@@ -604,12 +604,12 @@ MonoBehaviour:
       m_Name: LeftHandRotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: 905ef29f-66af-41c0-a4bd-01f4f568e776
+      m_Id: 99668829-e38c-4997-a6f4-a158f0821c58
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: ffac7a3f-36ec-4402-acde-66dd3367045f
+        m_Id: 7144367c-acea-4fa6-988c-f9d038e20bac
         m_Path: <XRController>{LeftHand}/pointerRotation
         m_Interactions: 
         m_Processors: 
@@ -617,7 +617,7 @@ MonoBehaviour:
         m_Action: LeftHandRotation
         m_Flags: 0
       - m_Name: 
-        m_Id: 5ef1e858-b50d-4d4b-b12c-a42d4709e171
+        m_Id: 95f14042-7244-46f2-a06a-5a86b83ecef7
         m_Path: <XRController>{LeftHand}/deviceRotation
         m_Interactions: 
         m_Processors: 
@@ -633,7 +633,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: 272a4b67-11f0-49e9-b770-0969269b4a6b
+      m_Id: ed98a4e3-fa3d-40b4-be84-16c33440ebce
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -644,7 +644,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: a8743443-ab35-42ee-a2a0-f089b583f446
+    m_Id: b290723a-1303-4067-94e9-3c882632a401
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -654,7 +654,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: c0a5e53c-cae0-496d-9768-b51342208287
+    m_Id: 2612e200-06eb-4d02-a8d8-9f4be5b27522
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -713,12 +713,12 @@ MonoBehaviour:
       m_Name: RightHandPosition
       m_Type: 0
       m_ExpectedControlType: Vector3
-      m_Id: cab03612-4f47-44df-a2e5-167f426360bf
+      m_Id: d23b5d3a-3f48-412e-a6ff-4ff20f84ee09
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: d63bbbc7-d809-4b90-9cec-6bfabe2d54db
+        m_Id: 8de7a17d-9bc6-4b29-bbce-147d4946e69d
         m_Path: <XRController>{RightHand}/pointerPosition
         m_Interactions: 
         m_Processors: 
@@ -726,7 +726,7 @@ MonoBehaviour:
         m_Action: RightHandPosition
         m_Flags: 0
       - m_Name: 
-        m_Id: f9c25481-d674-4cfe-be31-e9ff830c84ea
+        m_Id: 162d5da1-5174-4126-8df2-89f7528c601b
         m_Path: <XRController>{RightHand}/devicePosition
         m_Interactions: 
         m_Processors: 
@@ -742,12 +742,12 @@ MonoBehaviour:
       m_Name: RightHandRotation
       m_Type: 0
       m_ExpectedControlType: Quaternion
-      m_Id: f70186b7-f4de-4407-beed-234f4f091997
+      m_Id: 0de1f8cb-8aeb-472b-a2ae-c93e3377427c
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings:
       - m_Name: 
-        m_Id: 299e4818-f430-4a3c-9b7c-03162b50f123
+        m_Id: acebc73b-9c16-41f6-877f-7763458eb54a
         m_Path: <XRController>{RightHand}/pointerRotation
         m_Interactions: 
         m_Processors: 
@@ -755,7 +755,7 @@ MonoBehaviour:
         m_Action: RightHandRotation
         m_Flags: 0
       - m_Name: 
-        m_Id: a59bcf46-1bff-4483-ab9b-d1e50466a632
+        m_Id: 647702b7-076b-4a1d-92c7-9af97f2acc62
         m_Path: <XRController>{RightHand}/deviceRotation
         m_Interactions: 
         m_Processors: 
@@ -771,7 +771,7 @@ MonoBehaviour:
       m_Name: Tracking State
       m_Type: 0
       m_ExpectedControlType: Integer
-      m_Id: 85d58712-c2a1-469f-bfb9-6bf41ced1e9a
+      m_Id: 353452ca-ae78-425e-855d-4fa805bd344c
       m_Processors: 
       m_Interactions: 
       m_SingletonActionBindings: []
@@ -782,7 +782,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: 46b07150-0b80-4a27-917b-bdcf1a2549a7
+    m_Id: 003a23ef-68fb-4e88-bf17-887517f53c61
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
@@ -792,7 +792,7 @@ MonoBehaviour:
     m_Name: 
     m_Type: 0
     m_ExpectedControlType: 
-    m_Id: a05fd535-d00c-4a72-a7bf-58e63bb58447
+    m_Id: 5d10baf0-1c5d-4632-ad7b-a0222b4fb7fd
     m_Processors: 
     m_Interactions: 
     m_SingletonActionBindings: []
