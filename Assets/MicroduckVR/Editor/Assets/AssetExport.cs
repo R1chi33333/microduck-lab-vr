@@ -107,7 +107,7 @@ namespace MicroduckVR.EditorTools
                 // ---------------------------------------------------------- bag toys
                 foreach (var entry in ToyCatalog.All)
                 {
-                    var go = ToyCatalog.Spawn(entry.kind, Vector3.zero, 0f);
+                    var go = ToyCatalog.BuildLive(entry.kind);              // always the code-built toy, not the game prefab
                     if (go == null) { Warn("toy " + entry.kind + " did not build"); continue; }
                     go.transform.SetParent(temp.root, true);
                     var tag = go.GetComponent<ToyTag>();
