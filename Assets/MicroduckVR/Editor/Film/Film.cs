@@ -49,7 +49,7 @@ namespace MicroduckVR.EditorTools
         static string tag, dir; static Camera cam; static RenderTexture rt, accum, outRt; static Texture2D tex; static MediaEncoder enc; static FilmRig rig; static Material accMat;
         static readonly HashSet<string> fired = new HashSet<string>(); static readonly HashSet<int> stills = new HashSet<int>();
         static readonly List<Renderer> hidden = new List<Renderer>();
-        static StreamWriter manifest; static int savedCapture; static bool audioOn; static Texture2D atlas;
+        static StreamWriter manifest; static int savedCapture; static PlayerDuck.TurnMode savedTurn; static bool audioOn; static Texture2D atlas;
         static UnityEngine.Rendering.Volume volume; static UnityEngine.Rendering.Universal.DepthOfField dof;
         static float savedShadowDist; static int savedCascades; static AnisotropicFiltering savedAniso; static float savedLod;
         // focus: where the lens is focused and how wide open it is (f-number; big = everything sharp)
@@ -93,6 +93,7 @@ namespace MicroduckVR.EditorTools
             accMat = new Material(Shader.Find("Hidden/Microduck/FilmAccum"));
             tex = new Texture2D(Q.w, Q.h, TextureFormat.RGBA32, false);
             savedCapture = Time.captureFramerate; Time.captureFramerate = Q.fps * Q.sub;
+            savedTurn = P.turnMode; P.turnMode = PlayerDuck.TurnMode.Snap;   // the virtual player turns a snap at a time
             audioOn = !prev && AudioRenderer.Start();
             ComicPop.Viewer = cam;
             foreach (var tb in UnityEngine.Object.FindObjectsByType<ThoughtBubbles>()) { tb.viewer = cam; if (Q.post) tb.showThoughts = false; }
@@ -134,6 +135,7 @@ namespace MicroduckVR.EditorTools
             CloseEncoder();
             if (audioOn) AudioRenderer.Stop();
             Time.captureFramerate = savedCapture; ComicPop.Viewer = null;
+            if (P != null) P.turnMode = savedTurn;
             foreach (var tb in UnityEngine.Object.FindObjectsByType<ThoughtBubbles>()) { tb.viewer = P != null ? P.cam : null; tb.showThoughts = true; }
             Reset(); GameHud.Hidden = false;
             manifest.Dispose(); prompts?.Dispose(); prompts = null;
