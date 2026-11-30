@@ -33,8 +33,9 @@ namespace MicroduckVR.EditorTools
         const string OutlineShaderPath = "Assets/MicroduckVR/Shaders/ComicOutline.shader";
         const string RelinkPref = "Microduck.RelinkHouseAfterBuild";
         const string RelinkMenu = "Microduck/Assets/Relink House After Build";
-        /// <summary>At most this many different versions of one item (books, blocks, flowers come in many sizes and colours).</summary>
-        const int MaxVariants = 8;
+        /// <summary>At most this many different versions of one item (books, blocks, flowers come in many sizes and colours);
+        /// high enough that every item in the house gets a prefab.</summary>
+        const int MaxVariants = 64;
         static readonly string[] Categories = { "Toys", "Furniture", "Clutter", "Ducks" };
 
         /// <summary>Scripts that may travel in the package: they compile on their own.</summary>
