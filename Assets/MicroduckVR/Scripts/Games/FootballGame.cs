@@ -48,10 +48,11 @@ namespace MicroduckVR.Games
         /// <summary>Where the ball is (the centre spot when there is none).</summary>
         public Vector3 BallPos => ball != null ? ball.position : Centre;
 
-        /// <summary>Kicks off a match (stops a race first).</summary>
+        /// <summary>Kicks off a match (stops a race or a roundup first).</summary>
         public void StartGame()
         {
             if (RaceGame.Active) RaceGame.Instance.StopRace();
+            if (RoundupGame.Active) RoundupGame.StopRound();
             ball = null; float bd = 99f;
             foreach (var rb in FindObjectsByType<Rigidbody>())
                 if (rb.name == "Football" || rb.name == "Sock ball") { float d = Vector3.Distance(rb.position, Centre); if (d < bd) { bd = d; ball = rb; } }

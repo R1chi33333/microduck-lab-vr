@@ -321,7 +321,8 @@ namespace MicroduckVR.Player
             if (!BagMenu.Busy && FaceButtonsClaimed == 0 && (input.Chirp.WasPressedThisFrame() || DebugChirp)) { DebugChirp = false; chirpT = 0.25f; ChirpCount++; var au = GetComponent<MicroduckVR.Audio.DuckAudio>(); if (au != null) au.Chirp(); }
             if (chirpT > 0f) { chirpT -= dt; if (held == null) body.JawTarget = Mathf.Max(body.JawTarget, 0.55f); }
             if (input.Emote.WasPressedThisFrame() && !MicroduckVR.Custom.MirrorStation.InZone) body.PlayEmote(EmoteKind.Dance);      // at the mirror X opens the board
-            if (!BagMenu.Busy && FaceButtonsClaimed == 0 && input.Skates.WasPressedThisFrame()) skates.Toggle(yaw, vel);
+            if (!BagMenu.Busy && FaceButtonsClaimed == 0 && input.Skates.WasPressedThisFrame() && !MicroduckVR.Games.RoundupGame.Active) skates.Toggle(yaw, vel);
+            if (skates.On && MicroduckVR.Games.RoundupGame.Active) skates.Toggle(yaw, vel);                 // no skates in a roundup
             if (input.View.WasPressedThisFrame()) SetThirdPerson(!thirdPerson);
 
             // ---- gaze from the head

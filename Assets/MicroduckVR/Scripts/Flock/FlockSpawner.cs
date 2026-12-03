@@ -103,6 +103,7 @@ namespace MicroduckVR.Flock
             if (go == null || DuckBrain.All.Count <= Min) { GameHud.Get().Big("LAST DUCK STAYS!", ComicColors.Orange, 1.1f); return; }
             if (FootballGame.Active) FootballGame.Instance.StopGame();
             if (RaceGame.Active) RaceGame.Ensure().StopRace();
+            if (RoundupGame.Active) RoundupGame.StopRound();
             var s = go.GetComponent<DuckSetup>(); var brain = go.GetComponent<DuckBrain>();
             ComicPop.Spawn("BYE!", (brain != null ? brain.Pos : go.transform.position) + Vector3.up * 0.26f, ComicColors.Purple, 1.2f);
             if (s != null && s.Mover != null) Object.Destroy(s.Mover.gameObject);

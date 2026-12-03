@@ -146,10 +146,11 @@ namespace MicroduckVR.Games
             foreach (var mr in root.GetComponentsInChildren<MeshRenderer>()) { mr.sharedMaterial = bm; mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; }
         }
 
-        /// <summary>Lines everyone up and starts the countdown (stops a match first).</summary>
+        /// <summary>Lines everyone up and starts the countdown (stops a match or a roundup first).</summary>
         public void StartRace()
         {
             if (FootballGame.Active) FootballGame.Instance.StopGame();
+            if (RoundupGame.Active) RoundupGame.StopRound();
             BuildGates(); foreach (var (g, _) in gates) g.gameObject.SetActive(true);
             active = true; frozen = true; countdown = 3.6f; t = 0f; endAt = -1f; prog.Clear(); finish.Clear();
             // grid behind the start line, facing along the hallway (-x)
