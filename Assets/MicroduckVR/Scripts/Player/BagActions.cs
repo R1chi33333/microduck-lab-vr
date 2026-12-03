@@ -6,8 +6,8 @@ namespace MicroduckVR.Player
     /// </summary>
     public static class BagActions
     {
-        /// <summary>Games and the view: FOOTBALL, RACE, swap duck, first or third person.</summary>
-        public const string Football = "football", Race = "race", Swap = "swap", View = "view";
+        /// <summary>Games and the view: FOOTBALL, RACE, ROUNDUP, swap duck, first or third person.</summary>
+        public const string Football = "football", Race = "race", Roundup = "roundup", Swap = "swap", View = "view";
         /// <summary>The four emotes.</summary>
         public const string Dance = "dance", Nod = "nod", Shake = "shake", Look = "look";
         /// <summary>Flock size, the mirror and the tutorial.</summary>

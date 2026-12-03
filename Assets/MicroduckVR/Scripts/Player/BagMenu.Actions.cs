@@ -15,7 +15,9 @@ namespace MicroduckVR.Player
             (BagActions.Dance, "DANCE", ComicColors.Pink), (BagActions.Nod, "NOD", ComicColors.Pink), (BagActions.Shake, "SHAKE", ComicColors.Pink), (BagActions.Look, "LOOK", ComicColors.Pink),
             (BagActions.AddDuck, "ADD DUCK", ComicColors.Yellow), (BagActions.RemoveDuck, "REMOVE DUCK", ComicColors.Purple), (BagActions.Mirror, "MY LOOK", ComicColors.Orange), (BagActions.Tutorial, "TUTORIAL", ComicColors.Green),
             (BagActions.Help, "HELP", ComicColors.Yellow), (BagActions.Credits, "CREDITS", ComicColors.Green), (BagActions.Host, "HOST", ComicColors.Blue), (BagActions.Join, "JOIN", "#1FA6A0"),
+            (BagActions.Roundup, "ROUNDUP", ComicColors.Green),
         };
+        const float RoundupSeconds = 150f;                                  // one ROUNDUP from the bag (s)
 
         static bool IsAction(string k) { foreach (var a in Actions) if (a.kind == k) return true; return false; }
 
@@ -33,6 +35,11 @@ namespace MicroduckVR.Player
                 case BagActions.Join: Coop.JoinOrLeave(); break;
                 case BagActions.Football: var fg = MicroduckVR.Games.FootballGame.Ensure(); if (MicroduckVR.Games.FootballGame.Active) fg.StopGame(); else fg.StartGame(); break;
                 case BagActions.Race: var rg = MicroduckVR.Games.RaceGame.Ensure(); if (MicroduckVR.Games.RaceGame.Active) rg.StopRace(); else rg.StartRace(); break;
+                case BagActions.Roundup:
+                    if (Coop.Joined) MicroduckVR.Games.GameHud.Get().Big("HOST STARTS IT", ComicColors.Blue, 1.2f);       // the host runs the round
+                    else if (MicroduckVR.Games.RoundupGame.Active) MicroduckVR.Games.RoundupGame.StopRound();
+                    else MicroduckVR.Games.RoundupGame.StartRound(RoundupSeconds, Random.Range(1, 1000000), true);
+                    break;
                 case BagActions.Swap: if (pd != null) pd.SwapWithNearest(); break;
                 case BagActions.View: if (pd != null) pd.SetThirdPerson(!pd.thirdPerson); break;
                 case BagActions.Help: TutorialCoach.ShowHelp(); break;
@@ -74,6 +81,8 @@ namespace MicroduckVR.Player
             if (kind == BagActions.Trash) return "BIN: REMOVE TOYS";
             if (kind == BagActions.Football) return MicroduckVR.Games.FootballGame.Active ? "STOP THE MATCH" : "FOOTBALL ON THE RUG";
             if (kind == BagActions.Race) return MicroduckVR.Games.RaceGame.Active ? "STOP THE RACE" : "RACE ROUND THE HOUSE";
+            if (kind == BagActions.Roundup)
+                return Coop.Joined ? "THE HOST STARTS THE ROUNDUP" : MicroduckVR.Games.RoundupGame.Active ? "STOP THE ROUNDUP" : "ROUNDUP: KEEP THE FLOCK IN THE POND";
             if (kind == BagActions.Swap) return "BECOME THE DUCK IN FRONT";
             if (kind == BagActions.View) return "FIRST / THIRD PERSON";
             if (kind == BagActions.Help) return "HOW TO PLAY";
