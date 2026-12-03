@@ -140,16 +140,10 @@ namespace MicroduckVR.Games
             var rng = new System.Random(seed);
             var pd = PlayerDuck.Instance; var src = pd != null ? pd.GetComponent<DuckSetup>() : null;
             string[] skins = { SkinIds.Cream, SkinIds.Lavender, SkinIds.Sky, SkinIds.Graphite };
-            for (int tries = 0; DuckBrain.All.Count < FlockSize && tries < FlockSize && src != null && src.rigPrefab != null; tries++)
-            {
-                serial++;
-                FlockSpawner.Make(src, "Duck R" + serial, PondCentre, Quaternion.identity, skins[rng.Next(skins.Length)], seed + 31 * serial, DuckBrain.All.Count);
-            }
-            for (int i = 0; i < DuckBrain.All.Count; i++) (i < FlockSize ? flock : parked).Add(DuckBrain.All[i]);
 
             // scattered round the ring, apart from each other and from where the players start
             var placed = new List<Vector3>();
-            foreach (var d in flock)
+            for (int i = 0; i < FlockSize; i++)
             {
                 Vector3 p = PondCentre;
                 for (int k = 0; k < 30; k++)
@@ -159,7 +153,17 @@ namespace MicroduckVR.Games
                     if (Clear(p, placed)) break;
                 }
                 placed.Add(p);
-                d.Teleport(p, (float)rng.NextDouble() * Mathf.PI * 2f);
+            }
+            int have = DuckBrain.All.Count;
+            for (int i = 0; i < have; i++) (i < FlockSize ? flock : parked).Add(DuckBrain.All[i]);
+            for (int i = 0; i < flock.Count; i++) flock[i].Teleport(placed[i], (float)rng.NextDouble() * Mathf.PI * 2f);
+            // missing ducks are made right on their spots (a new duck's brain is not set up until its first frame)
+            for (int i = flock.Count; i < FlockSize && src != null && src.rigPrefab != null; i++)
+            {
+                serial++;
+                var rot = Quaternion.Euler(0f, (float)rng.NextDouble() * 360f, 0f);
+                var made = FlockSpawner.Make(src, "Duck R" + serial, placed[i] + Vector3.up * 0.02f, rot, skins[rng.Next(skins.Length)], seed + 31 * serial, DuckBrain.All.Count);
+                if (made != null) flock.Add(made);
             }
             // the rest sit out the round well away from the garden
             var spots = HouseLayout.Spawns[RoomIds.Living];
