@@ -35,6 +35,7 @@ namespace MicroduckVR.Flock
             { AiState.Race,     new[] { "Zoom zoom!", "Catch me!", "Gotta go fast!" } },
             { AiState.Football, new[] { "Pass it!", "My ball!", "Go team!" } },
             { AiState.Laser,    new[] { "Red dot!", "I'll get it!", "Pounce!" } },
+            { AiState.Herd,     new[] { "Eek, shoo!", "Not that way!", "Leave me be!" } },
         };
 
         static readonly Dictionary<DuckEventKind, string[]> EventLines = new Dictionary<DuckEventKind, string[]>

@@ -16,7 +16,7 @@ namespace MicroduckVR.Flock
     /// </summary>
     [DefaultExecutionOrder(10)]
     [RequireComponent(typeof(DuckSetup))]
-    public class DuckBrain : MonoBehaviour, IDuckEventSource
+    public partial class DuckBrain : MonoBehaviour, IDuckEventSource
     {
         /// <summary>Every enabled AI duck.</summary>
         public static readonly List<DuckBrain> All = new List<DuckBrain>();
@@ -195,6 +195,7 @@ namespace MicroduckVR.Flock
                 if (d < 0.04f) return SteerAvoid(Flat(b) + toGoal * 0.1f, Gait.MaxSpeed, 0.01f);
                 return SteerAvoid(behind, Gait.MaxSpeed, 0.02f);
             }
+            var herd = Roundup(dt); if (herd.HasValue) return herd;
             if (PlayerTargets.NearestLaser(Pos, out Vector3 P))         // your dot, or the other player's
             {
                 float d = Flat(P - Pos).magnitude;
@@ -212,7 +213,7 @@ namespace MicroduckVR.Flock
                 }
             }
             if (pounceT >= 0f) return Pounce(dt);
-            if (State == AiState.Race || State == AiState.Football || State == AiState.Laser) { body.LookAt.weight = 0f; Pick(AiState.Idle); }
+            if (State == AiState.Race || State == AiState.Football || State == AiState.Laser || State == AiState.Herd) { body.LookAt.weight = 0f; Pick(AiState.Idle); }
             return null;
         }
 
@@ -378,7 +379,7 @@ namespace MicroduckVR.Flock
             if (Puppet) return;                                          // posed by the network session instead
             float dt = Mathf.Min(Time.deltaTime, 1f / 30f);
             var (v, w) = Think(dt);
-            if (Time.time < readUntil && (readAlways || (!MicroduckVR.Games.RaceGame.Active && !MicroduckVR.Games.FootballGame.Active)))
+            if (Time.time < readUntil && (readAlways || (!MicroduckVR.Games.RaceGame.Active && !MicroduckVR.Games.FootballGame.Active && !MicroduckVR.Games.RoundupGame.Active)))
             {
                 var away = Flat(Pos - readZone); float L = away.magnitude;
                 if (L < readRadius)
