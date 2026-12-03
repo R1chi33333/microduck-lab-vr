@@ -29,7 +29,7 @@
 | 文件（在 `Assets/MicroduckVR/` 下） | 作用 |
 |---|---|
 | `Scripts/Flock/DuckBrain.cs` | **AI 鸭子的大脑。** 决定每只鸭子做什么，带它在房子里走，玩游戏，去叼玩具。概率、时长和间距都是文件开头的命名常量。 |
-| `Scripts/Flock/AiState.cs` | 所有行为（`AiState`：idle、follow、roam、wander、toy、sit、race、football、laser）。 |
+| `Scripts/Flock/AiState.cs` | 所有行为（`AiState`：idle、follow、roam、wander、toy、sit、race、football、laser、herd）。 |
 | `Scripts/Duck/DuckBody.cs` | **所有动画：** 走路、转身、坐下、蹲下、跳、轮滑。其余部分在分文件里：`DuckBody.Legs.cs`（腿部 IK、落脚）、`DuckBody.Head.cs`（转头看、伸嘴、张嘴）、`DuckBody.Emotes.cs`（表情动作）、`DuckBody.Falls.cs`（摔倒和爬起来）。 |
 | `Scripts/Duck/Gait.cs` | 网页版的走路参数（最高速度、转向速度、抬脚高度）。 |
 | `Scripts/Duck/DuckSetup.cs` | 游戏开始时组装鸭子：读 `Models/microduck_rig.glb` 和 `Models/DuckJointMap.asset`（关节轴向、角度限制、站姿），再上颜色。 |

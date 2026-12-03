@@ -21,7 +21,7 @@ roller skates, the laser dot, the duck's-eye view, football, the house race and 
 ## Status
 
 All milestones of the port are in: the house, the flock, toys and the toy bag, roller skates, the laser,
-football, the house race, emotes, swapping ducks, a duck's-eye (first-person) view, the mirror, the garage and a first-run tutorial.
+football, the house race, the garden roundup, emotes, swapping ducks, a duck's-eye (first-person) view, the mirror, the garage and a first-run tutorial.
 The browser version is [here](https://r1chi33333.github.io/microduck-lab-preview/); the plan is in
 [docs/PORTING_PLAN.md](docs/PORTING_PLAN.md).
 
@@ -48,7 +48,7 @@ To install the game on another PC (no Unity needed), follow [docs/INSTALL.md](do
 | A | Chirp |
 | B | Roller skates on / off (left grip: drift, left trigger: boost) |
 | X | Dance (at the mirror: bring out the board to make your duck) |
-| Y | Toy bag: toys, bin, help, credits, football, race, swap duck, view, emotes |
+| Y | Toy bag: toys, bin, help, credits, football, race, roundup, swap duck, view, emotes |
 | Right grip | Laser dot for the ducks to chase |
 | Left stick click | Duck's-eye view (first person) / back to the view from behind |
 
@@ -94,8 +94,8 @@ again with **Microduck > Assets > Bake Duck Moves** (the GIFs are made from the 
 
 | File (under `Assets/MicroduckVR/`) | What it does |
 |---|---|
-| `Scripts/Flock/DuckBrain.cs` | **The AI ducks' brain.** Picks what each duck does, steers it round the house, plays the games, fetches toys. Its chances, durations and spacing are named constants at the top. |
-| `Scripts/Flock/AiState.cs` | The behaviours (`AiState`: idle, follow, roam, wander, toy, sit, race, football, laser). |
+| `Scripts/Flock/DuckBrain.cs` | **The AI ducks' brain.** Picks what each duck does, steers it round the house, plays the games, fetches toys. Its chances, durations and spacing are named constants at the top. The roundup flock's behaviour is in `DuckBrain.Roundup.cs`. |
+| `Scripts/Flock/AiState.cs` | The behaviours (`AiState`: idle, follow, roam, wander, toy, sit, race, football, laser, herd). |
 | `Scripts/Duck/DuckBody.cs` | **Every animation:** walking, turning, sitting, crouching, hopping, skating. The rest is in its parts: `DuckBody.Legs.cs` (leg IK, foot planting), `DuckBody.Head.cs` (head look, beak reach, jaw), `DuckBody.Emotes.cs` (emotes), `DuckBody.Falls.cs` (falling and getting up). |
 | `Scripts/Duck/Gait.cs` | The walking numbers from the web version (top speed, turn rate, step height). |
 | `Scripts/Duck/DuckSetup.cs` | Builds a duck when the game starts from `Models/microduck_rig.glb` and `Models/DuckJointMap.asset` (joint axes, limits, standing pose) and applies its colours. |
@@ -131,6 +131,9 @@ These take over from that normal life while they last (`DuckBrain.Games`):
 - **Football:** the two ducks nearest the ball on each team chase it and kick it towards the other goal; the rest
   hold their positions.
   Everyone on the scoring team dances.
+- **Roundup:** seven ducks wander slowly in the garden inside a soft fence and shy away from any player duck that
+  comes within 35 cm; the players walk round them to keep the whole flock inside the pond ring. Ducks that are not
+  in the flock sit the round out in the living room.
 - **Laser dot:** ducks within 80 cm gather in a ring round the dot, then crouch and pounce on it.
 
 All the time: ducks keep about 19 cm apart (from each other and from you), feel ahead for edges and furniture and

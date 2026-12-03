@@ -2,7 +2,7 @@
 
 Two players, each on their own Windows PC with a Quest over Link, share the same house: walk around
 together, bite and carry toys, quack, dance, wear skates, put toys out from the toy bag and play with the
-same flock of AI ducks. Phase 1 is for hanging out; football and the race stay single-player for now.
+same flock of AI ducks, and play the garden roundup together. Football and the race stay single-player for now.
 
 - One PC **hosts** (it runs the house: the flock's brains and the toy physics, and it plays too).
 - The other PC **joins**. There is no server, no cloud and no account; nothing leaves the local network.
@@ -100,6 +100,7 @@ If you change `port` or `discoveryPort`, change them on both PCs.
 | Toys and loose props | yes | The host simulates them. Either player can bite, carry and drop things; walking into things pushes them on both sides. Toys put out from the bag, and toys put in the bin, show on both PCs. |
 | Sound words, splashes | yes | QUACK!, CHOMP!, ZOOM!, SPLASH!, POW! and the puddle splash show on both PCs for either player's duck. |
 | Tutorial, help, credits | no | Your own. Joining someone hides a running tutorial (it starts again next time you play alone, unless you finished it). |
+| Roundup | yes | The host starts and stops it from the toy bag (on the joining PC the tile says "HOST STARTS IT"). The host runs the flock and keeps the time and the score; the joining PC gets the start, the end and the clock five times a second. Each player starts on their own side of the pond. A round that is on when someone joins carries on for them. |
 | Football, race, swap duck | no | Off while hosting or joined ("NOT IN CO-OP YET"); planned for phase 2. |
 | Garage, view (first / third person), comfort settings | no | Your own. |
 | Toy train, grass, lights | no | Each PC runs its own. |
@@ -123,4 +124,7 @@ the host's. When the session ends, both PCs keep whatever is in the house at tha
 `NetSession` (Assets/MicroduckVR/Scripts/Net) owns the connection and a small message protocol (`NetMsg`).
 A game would add a few message kinds (start / stop, score, race checkpoints), run its rules on the host like
 the flock (`NetFlock`) and treat both players through `PlayerTargets` (which already lists every player's
-duck for the flock).
+duck for the flock). The roundup works this way: `RoundupGame` (Scripts/Games) runs the round on the host and
+raises `RoundStarted` / `RoundEnded`; `NetSession.Roundup.cs` sends `RoundupStart` (settings and the flock by
+duck name), `RoundupState` (5 Hz) and `RoundupEnd`, and the joining PC mirrors them with
+`RoundupGame.MirrorStart` / `MirrorState` / `MirrorEnd`. The protocol version is `mdvr-coop-3`.
