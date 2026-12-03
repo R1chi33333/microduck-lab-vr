@@ -82,7 +82,18 @@ namespace MicroduckVR.Player
         /// <summary>The player's duck, once it exists.</summary>
         public static PlayerDuck Instance { get; private set; }
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetStatics() { Instance = null; }
+        static void ResetStatics() { Instance = null; WantFilter = null; FaceButtonsClaimed = 0; }
+        /// <summary>Optional filter on the walking target velocity: gets the stick's target (world m/s, y = 0), returns the one to use.
+        /// The normal acceleration and turning limits still apply afterwards.</summary>
+        public static System.Func<PlayerDuck, Vector3, Vector3> WantFilter;
+        /// <summary>The stick's target velocity this frame, before WantFilter (world m/s, y = 0).</summary>
+        public Vector3 RawWant { get; private set; }
+        /// <summary>The target velocity actually used this frame, after WantFilter.</summary>
+        public Vector3 FinalWant { get; private set; }
+        /// <summary>Current horizontal velocity (world m/s).</summary>
+        public Vector3 Velocity => new Vector3(vel.x, 0f, vel.z);
+        /// <summary>While above 0, the A and B buttons do nothing in the game (no chirp, no skates). Callers add 1 and remove 1.</summary>
+        public static int FaceButtonsClaimed;
         /// <summary>Lets the layers below the player (comic effects, the lawn) find this duck, in play mode and in edit mode.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 #if UNITY_EDITOR
@@ -244,6 +255,7 @@ namespace MicroduckVR.Player
             if (want.magnitude > Gait.MaxSpeed * speedScale) want = want.normalized * Gait.MaxSpeed * speedScale;
             if (DebugWalk.HasValue) want = DebugWalk.Value.normalized * Gait.MaxSpeed * speedScale;
             if (MicroduckVR.Games.RaceGame.Active) want *= 1.9f;                                 // race pace (skates are faster still)
+            RawWant = want; if (WantFilter != null) want = WantFilter(this, want); FinalWant = want;
             var surf = SurfaceTag.At(mover.transform.position);
             SurfaceType surfType = surf != null ? surf.Kind : SurfaceType.Wood;
             float prevYaw = yaw;
@@ -306,10 +318,10 @@ namespace MicroduckVR.Player
             }
             beakWasOpen = open;
 
-            if (!BagMenu.Busy && (input.Chirp.WasPressedThisFrame() || DebugChirp)) { DebugChirp = false; chirpT = 0.25f; ChirpCount++; var au = GetComponent<MicroduckVR.Audio.DuckAudio>(); if (au != null) au.Chirp(); }
+            if (!BagMenu.Busy && FaceButtonsClaimed == 0 && (input.Chirp.WasPressedThisFrame() || DebugChirp)) { DebugChirp = false; chirpT = 0.25f; ChirpCount++; var au = GetComponent<MicroduckVR.Audio.DuckAudio>(); if (au != null) au.Chirp(); }
             if (chirpT > 0f) { chirpT -= dt; if (held == null) body.JawTarget = Mathf.Max(body.JawTarget, 0.55f); }
             if (input.Emote.WasPressedThisFrame() && !MicroduckVR.Custom.MirrorStation.InZone) body.PlayEmote(EmoteKind.Dance);      // at the mirror X opens the board
-            if (!BagMenu.Busy && input.Skates.WasPressedThisFrame()) skates.Toggle(yaw, vel);
+            if (!BagMenu.Busy && FaceButtonsClaimed == 0 && input.Skates.WasPressedThisFrame()) skates.Toggle(yaw, vel);
             if (input.View.WasPressedThisFrame()) SetThirdPerson(!thirdPerson);
 
             // ---- gaze from the head
