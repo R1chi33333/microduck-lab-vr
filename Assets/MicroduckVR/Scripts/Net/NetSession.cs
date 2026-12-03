@@ -29,7 +29,7 @@ namespace MicroduckVR.Net
     public partial class NetSession : MonoBehaviour
     {
         /// <summary>Both PCs must run the same version; it is checked when joining.</summary>
-        public const string Version = "mdvr-coop-2";
+        public const string Version = "mdvr-coop-3";
         const string Channel = "microduck";
         const float PlayerRate = 1f / 30f, WorldRate = 1f / 20f, PeerTimeout = 6f, ConnectTimeout = 10f;
 
@@ -70,9 +70,9 @@ namespace MicroduckVR.Net
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot() { if (FindAnyObjectByType<NetSession>() == null) new GameObject("Net session").AddComponent<NetSession>(); }
 
-        void Awake() { Instance = this; Flock = new NetFlock(this); Props = new NetProps(this); }
+        void Awake() { Instance = this; Flock = new NetFlock(this); Props = new NetProps(this); HookRoundup(); }
         bool tearingDown;
-        void OnDestroy() { if (Instance == this) { tearingDown = true; EndSession(""); Instance = null; } }      // quitting / leaving the scene
+        void OnDestroy() { UnhookRoundup(); if (Instance == this) { tearingDown = true; EndSession(""); Instance = null; } }      // quitting / leaving the scene
 
         // ================================================================== public controls (toy bag, keys)
         /// <summary>HOST: start hosting, or stop the session.</summary>
@@ -162,6 +162,7 @@ namespace MicroduckVR.Net
         {
             if (FootballGame.Active) FootballGame.Instance.StopGame();
             if (RaceGame.Active) RaceGame.Instance.StopRace();
+            if (RoundupGame.Active) RoundupGame.StopRound();
         }
 
         // ================================================================== per frame
@@ -232,6 +233,7 @@ namespace MicroduckVR.Net
             {
                 worldT -= dt;
                 if (worldT <= 0f) { worldT += WorldRate; if (worldT < 0f) worldT = 0f; Flock.HostTick(); Props.HostTick(); }
+                RoundupHostTick(dt);
             }
         }
 

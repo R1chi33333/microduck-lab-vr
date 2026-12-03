@@ -91,7 +91,7 @@ namespace MicroduckVR.Net
             bool wasJoined = mode == Mode.Joined || mode == Mode.Connecting;
             if (!tearingDown)                                    // (when the scene itself is going, everything goes with it)
             {
-                if (wasJoined) { Flock.ClientEnd(); Props.ClientEnd(); }
+                if (wasJoined) { RoundupGame.MirrorEnd(RoundupGame.Elapsed, RoundupGame.ContainedSeconds, false); Flock.ClientEnd(); Props.ClientEnd(); }
                 else { if (Remote != null) Props.ReleaseJoiner(Remote); Flock.HostEnd(); Props.HostEnd(); }
                 if (Remote != null) Remote.Despawn();
                 Unhook();

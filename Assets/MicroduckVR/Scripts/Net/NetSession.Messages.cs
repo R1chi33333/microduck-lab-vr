@@ -115,6 +115,11 @@ namespace MicroduckVR.Net
                         break;
                     case NetMsg.RemoveDuckRequest: if (mode == Mode.Hosting) FlockSpawner.Remove(); break;
 
+                    // the roundup (host -> joining PC)
+                    case NetMsg.RoundupStart: if (mode == Mode.Joined) OnRoundupStart(ref r); break;
+                    case NetMsg.RoundupState: if (mode == Mode.Joined) OnRoundupState(ref r); break;
+                    case NetMsg.RoundupEnd: if (mode == Mode.Joined) OnRoundupEnd(ref r); break;
+
                     // toys and props
                     case NetMsg.PropMap: if (mode == Mode.Joined) Props.OnMap(ref r); break;
                     case NetMsg.ToySpawn: if (mode == Mode.Joined) Props.OnSpawn(ref r); break;
@@ -141,6 +146,7 @@ namespace MicroduckVR.Net
             var w = Begin(NetMsg.Welcome); WriteMe(ref w); Send(w, true);
             Flock.HostBegin();
             Props.HostBegin();
+            RoundupHostBegin();                            // after the roster, so the flock's names are known there
             HookPlayer();
             sentCustom = CustomJson();
             GameHud.Get().Big("PLAYER 2 JOINED!", ComicColors.Yellow, 1.3f);
@@ -152,8 +158,8 @@ namespace MicroduckVR.Net
         {
             if (mode != Mode.Connecting) return;
             if (SpawnRemote(ref r) == null) { EndSession("COULD NOT JOIN"); return; }
+            StopGames();                                   // before joining: a round of my own is stopped here, not mirrored
             SetMode(Mode.Joined);
-            StopGames();
             TutorialCoach.HideAll();                       // the tutorial is your own; it does not follow you into someone's house
             HookPlayer();
             sentCustom = CustomJson();

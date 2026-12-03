@@ -7,5 +7,6 @@ namespace MicroduckVR.Net
         FlockRoster = 20, FlockAdd, FlockRemove, FlockMeta, FlockEvent, FlockEmote, AddDuckRequest, RemoveDuckRequest,
         PropMap = 30, ToySpawn, ToyGone, ToyRequest, TrashRequest, Grab, Drop, GrabDenied, Push,
         PlayerState = 50, FlockState, PropState,
+        RoundupStart = 60, RoundupEnd, RoundupState,
     }
 }
